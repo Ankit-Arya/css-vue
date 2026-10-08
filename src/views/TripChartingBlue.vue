@@ -26,7 +26,7 @@
   <!-- LEFT COLUMN -->
   <div>
     <h2 class="text-2xl font-bold text-blue-800 mb-4">
-      ⏱️ Approved Input Parameters (ATO)
+      ⏱️ Approved Input Parameters (ATP)
     </h2>
 
     <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
