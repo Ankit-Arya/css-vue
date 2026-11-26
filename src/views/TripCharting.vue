@@ -214,7 +214,7 @@
     <!-- SBC1 -->
     <div class="bg-white border border-blue-200 rounded-lg p-3 shadow-sm">
       <h3 class="text-xs font-semibold text-blue-800 mb-2">
-        SBC1 → DSG
+        SBC1 → RI
       </h3>
 
       <div class="space-y-2">
@@ -246,7 +246,7 @@
     <!-- SBC2 -->
     <div class="bg-white border border-blue-200 rounded-lg p-3 shadow-sm">
       <h3 class="text-xs font-semibold text-blue-800 mb-2">
-        SBC2 → RI
+        SBC2 → DSG
       </h3>
 
       <div class="space-y-2">
@@ -301,7 +301,7 @@
 
           <!-- File Upload -->
           <div>
-            <h2 class="text-2xl font-bold text-blue-800 mb-2">📁 Upload Time Table <a href="/L5-timetable.csv" class="text-orange-600 animate-pulse"><u>in Template format</u></a></h2>
+            <h2 class="text-2xl font-bold text-blue-800 mb-2">📁 Upload Time Table <a href="/LINE 1 TEMPLATE.xlsx" class="text-orange-600 animate-pulse"><u>in Template format</u></a></h2>
             <div
               class="border-2 border-dashed border-blue-300 hover:border-blue-500 rounded-lg p-6 text-center cursor-pointer bg-white transition hover:bg-blue-100 py-5"
               @dragover.prevent

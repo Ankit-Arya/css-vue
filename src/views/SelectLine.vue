@@ -65,14 +65,6 @@ const lines = [
     textHover: 'hover:text-white',
   },
   {
-    name: 'Blue Line',
-    path: 'blue',
-    border: 'border-blue-300',
-    hover: 'hover:bg-blue-600',
-    textHover: 'hover:text-white',
-    // locked: true,
-  },
-  {
     name: 'Yellow Line',
     path: 'yellow',
     border: 'border-yellow-300',
@@ -81,10 +73,26 @@ const lines = [
     locked: true,
   },
   {
+    name: 'Blue Line',
+    path: 'blue',
+    border: 'border-blue-300',
+    hover: 'hover:bg-blue-600',
+    textHover: 'hover:text-white',
+    // locked: true,
+  },
+  
+  {
     name: 'Green Line',
     path: 'green',
     border: 'border-green-300',
     hover: 'hover:bg-green-600',
+    textHover: 'hover:text-white',
+  },
+  {
+    name: 'Violet Line',
+    path: 'violet',
+    border: 'border-purple-300',
+    hover: 'hover:bg-purple-600',
     textHover: 'hover:text-white',
   },
   {
@@ -104,6 +112,13 @@ const lines = [
     locked: true,
   },
   {
+    name: 'Grey Line',
+    path: 'grey',
+    border: 'border-gray-300',
+    hover: 'hover:bg-gray-600',
+    textHover: 'hover:text-white',
+  },
+  {
     name: 'Orange Line',
     path: 'orange',
     border: 'border-orange-300',
@@ -112,14 +127,6 @@ const lines = [
     locked: true,
   },
 
-  {
-    name: 'Golden Line (Coming Soon)',
-    path: 'golden',
-    border: 'border-yellow-400',
-    hover: 'hover:bg-yellow-500',
-    textHover: 'hover:text-black',
-    locked: true,
-  },
 ]
 
 const other_lines = [
