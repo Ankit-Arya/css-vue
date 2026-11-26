@@ -151,7 +151,7 @@
   const successMsg = ref('')
   const isCancelling = ref(false)
   const showConfirmModal = ref(false)
-  
+  const accessToken = localStorage.getItem('access_token') || ''
   const goToStatus = () => {
     const id = executionIdInput.value.trim()
     if (!id) return (errorMsg.value = 'Please enter a valid Execution ID.')
@@ -174,7 +174,11 @@
   
   const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
     try {
-      const res = await fetch(`${API_BASE_URL}/cancel/${id}`, { method: 'DELETE' })
+      const res = await fetch(`${API_BASE_URL}/cancel/${id}`, { method: 'DELETE',
+        headers: {
+          "Authorization": `Bearer ${accessToken}`
+        }
+      })
       if (!res.ok) {
         const errData = await res.json()
         throw new Error(errData.detail || 'Failed to cancel simulation.')

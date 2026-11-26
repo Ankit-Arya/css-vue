@@ -122,7 +122,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-
+const accessToken = localStorage.getItem('access_token') || ''
 const router = useRouter()
 
 const executionIdInput = ref('')
@@ -136,7 +136,12 @@ const liveNotices = ref([])
 
 const fetchNotices = async () => {
   try {
-    const res = await fetch('http://10.27.3.172:8000/notices')
+    const res = await fetch('http://10.27.3.172:8000/notices', {
+      method: 'GET',
+      headers: {
+        "Authorization": `Bearer ${accessToken}`
+      }
+    })
     // const res = await fetch('http://localhost:8000/notices')
     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
     liveNotices.value = await res.json()
@@ -201,6 +206,9 @@ const cancelSimulation = async () => {
     const res = await fetch(`http://10.27.3.172:8000/cancel/${id}`, {
     // const res = await fetch(`http://localhost:8000/cancel/${id}`, {
       method: 'DELETE',
+      headers: {
+        "Authorization": `Bearer ${accessToken}`
+      }
     })
 
     if (!res.ok) {
@@ -220,7 +228,12 @@ const cancelSimulation = async () => {
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
 const downloadFile = async (fileId) => {
   try {
-    const res = await fetch(`${API_BASE_URL}/files/${fileId}`)
+    const res = await fetch(`${API_BASE_URL}/files/${fileId}`, {
+      method: 'GET',
+      headers: {
+        "Authorization": `Bearer ${accessToken}`
+      }
+    })
     if (!res.ok) throw new Error('Failed to download file')
     const blob = await res.blob()
     const url = URL.createObjectURL(blob)

@@ -461,6 +461,9 @@ const submitSimulation = async () => {
     const res = await fetch(`${API_BASE_URL}/simulateL5`, {
       method: 'POST',
       body: payload,
+      headers: {
+        "Authorization": `Bearer ${auth.accessToken}`
+      }
     })
 
     const data = await res.json()

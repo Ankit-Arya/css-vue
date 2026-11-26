@@ -119,7 +119,7 @@ const executionId = ref('')
 const loading = ref(false)
 const error = ref('')
 const success = ref(false)
-
+const accessToken = localStorage.getItem('access_token') || ''
 const downloadFile = async () => {
   if (!executionId.value) return
 
@@ -131,7 +131,12 @@ const downloadFile = async () => {
   const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
   
   try {
-    const response = await fetch(`${API_BASE_URL}/download/${executionId.value}`)
+    const response = await fetch(`${API_BASE_URL}/download/${executionId.value}`, {
+      method: 'GET',
+      headers: {
+        "Authorization": `Bearer ${accessToken}`
+      }
+    })
     if (!response.ok) {
       const data = await response.json()
       error.value = data?.error || 'Unknown error'

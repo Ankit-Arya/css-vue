@@ -153,7 +153,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed, watch, nextTick , watchEffect} from 'vue'
 import { useRoute } from 'vue-router'
-
+const accessToken = localStorage.getItem('access_token') || ''
 /* ---------------- Route ---------------- */
 const route = useRoute()
 const executionId = ref(route.params.executionId)
@@ -200,7 +200,12 @@ const fetchStatus = async () => {
   if (isAborting.value) return
 
   try {
-    const res = await fetch(`${API_BASE_URL}/status/${executionId.value}`)
+    const res = await fetch(`${API_BASE_URL}/status/${executionId.value}`, {
+    method: "GET",
+    headers: {
+        "Authorization": `Bearer ${accessToken}`
+    }
+  })
     if (!res.ok) throw new Error('Failed to fetch status')
 
     const data = await res.json()
@@ -230,7 +235,12 @@ const checkFileAvailability = async () => {
 
   for (const fileName of possibleFiles) {
     try {
-      const res = await fetch(`${baseUrl}${fileName}`, { method: 'HEAD' })
+      const res = await fetch(`${baseUrl}${fileName}`, { 
+        method: 'HEAD', 
+        headers: {
+        "Authorization": `Bearer ${accessToken}`
+        } 
+      })
       if (res.ok) availableFiles.push(fileName)
     } catch (err) {
       console.warn(`⚠️ Could not check ${fileName}:`, err)
@@ -243,7 +253,12 @@ const checkFileAvailability = async () => {
 /* ---------------- File Download ---------------- */
 const downloadFile = async (fileName) => {
   try {
-    const res = await fetch(`${API_BASE_URL}/download/${fileName}`)
+    const res = await fetch(`${API_BASE_URL}/download/${fileName}`, {
+      method: 'GET',
+      headers: {
+        "Authorization": `Bearer ${accessToken}`
+      }
+    })
     if (!res.ok) throw new Error('File not ready')
 
     const blob = await res.blob()
@@ -293,7 +308,11 @@ const abortExecution = async () => {
   try {
     const res = await fetch(
       `${API_BASE_URL}/cancel/${executionId.value}`,
-      { method: 'DELETE' }
+      { method: 'DELETE',
+        headers: {
+          "Authorization": `Bearer ${accessToken}`
+        }
+       }
     )
 
     if (!res.ok) {

@@ -21,18 +21,18 @@ import LiveNoticeBoardPage from '../views/LiveNoticeBoardPage.vue'
 const routes = [
 
   { path: '/', name: 'Landing', component: Landing },
-  { path: '/metro-home', name: 'MetroHome', component: MetroHome },
-  { path: '/demo', name: 'Demo', component: Demo },
-  { path: '/faq', component: Faq },
-  { path: '/contact-us', component: ContactUs },
-  { path: '/disclaimer', component: Disclaimer },
-  { path: '/privacy-policy', component: PrivacyPolicy },
+  { path: '/metro-home', name: 'MetroHome', component: MetroHome, meta: {requiresAuth: true}  },
+  { path: '/demo', name: 'Demo', component: Demo, meta: {requiresAuth: true} },
+  { path: '/faq', component: Faq, meta: {requiresAuth: true}  },
+  { path: '/contact-us', component: ContactUs, meta: {requiresAuth: true} },
+  { path: '/disclaimer', component: Disclaimer, meta: {requiresAuth: true} },
+  { path: '/privacy-policy', component: PrivacyPolicy, meta: {requiresAuth: true} },
   { path: '/trip-charting-red', name: 'TripCharting', component: TripCharting, meta: { requiresAuth: true }},
   { path: '/trip-charting-blue', name: 'TripChartingBlue', component: TripChartingBlue, meta: { requiresAuth: true }},
   { path: '/trip-charting-green', name: 'TripChartingGreen', component: TripChartingGreen, meta: { requiresAuth: true }},
   { path: '/trip-charting-pink', name: 'TripChartingPink', component: TripChartingPink, meta: { requiresAuth: true }},
-  { path: '/execution-control', name: 'ExecutionControlPage', component: ExecutionControlPage },
-  { path: '/live-notice-board', name: 'LiveNoticeBoardPage', component: LiveNoticeBoardPage },
+  { path: '/execution-control', name: 'ExecutionControlPage', component: ExecutionControlPage, meta: { requiresAuth: true }},
+  { path: '/live-notice-board', name: 'LiveNoticeBoardPage', component: LiveNoticeBoardPage, meta: { requiresAuth: true }},
   // { path: '/trip-charting-status', name: 'TripChartingStatus', component: TripChartingStatus, meta: { requiresAuth: true }},
   { 
     path: '/trip-charting-status/:executionId', 
@@ -51,6 +51,11 @@ const routes = [
     name: 'SelectLine', 
     component: SelectLine, 
     meta: { requiresAuth: true } 
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('@/views/NotFound.vue')
   }
 ]
 
@@ -67,19 +72,21 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  const auth = useAuthStore()
-  console.log('Route Guard - Destination:', to.path)
-  console.log('isLoggedIn:', auth.isLoggedIn)
-  // console.log('Token:', auth.token)
+    const authStore = useAuthStore()
+    authStore.initFromStorage()
 
-  if (to.meta.requiresAuth && !auth.isLoggedIn) {
-    console.warn('Blocked: Not logged in. Redirecting to Landing.')
-    next({ name: 'Landing' })
-  } else {
-    console.log('Access granted.')
-    next()
-  }
-})
+    // Check whether route requires authentication
+    if (to.meta.requiresAuth && !authStore.isLoggedIn) {
+        return next("/");
+    }
+
+    // Prevent authenticated users from opening login page
+    if (to.path === "/login" && authStore.isLoggedIn) {
+        return next("/metro-home");
+    }
+
+    next();
+});
 
 
 export default router

@@ -402,7 +402,6 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-
 /* ----------------------------------
    Router & Store
 ---------------------------------- */
@@ -520,6 +519,9 @@ const submitSimulation = async () => {
     const res = await fetch(`${API_BASE_URL}/simulateL342`, {
       method: 'POST',
       body: payload,
+      headers: {
+        "Authorization": `Bearer ${auth.accessToken}`
+      }
     })
 
     const data = await res.json()
