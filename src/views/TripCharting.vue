@@ -364,13 +364,24 @@ const fileInput = ref(null)
 const fileObj = ref(null)
 const fileName = ref('')
 
+const isValidFile = (file) => {
+  return file.name.toLowerCase().endsWith('.xlsx')
+}
+
 const triggerFileInput = () => {
   fileInput.value?.click()
 }
 
 const handleFileUpload = (e) => {
   const file = e.target.files?.[0]
+
   if (file) {
+    if (!isValidFile(file)) {
+      alert("Only .xlsx files are allowed.")
+      e.target.value = ""
+      return
+    }
+
     fileObj.value = file
     fileName.value = file.name
   }
@@ -378,7 +389,13 @@ const handleFileUpload = (e) => {
 
 const handleDrop = (e) => {
   const file = e.dataTransfer.files?.[0]
+
   if (file) {
+    if (!isValidFile(file)) {
+      alert("Only .xlsx files are allowed.")
+      return
+    }
+
     fileObj.value = file
     fileName.value = file.name
   }
@@ -451,11 +468,12 @@ const submitSimulation = async () => {
   )
 
   payload.append('timetable_type', form.timetableType)
-  payload.append('duty_hours', form.dutyHours)
+  payload.append('duty_hours_total', form.dutyHours)
   payload.append('running_hours', form.runningHours)
   payload.append('single_run_max', form.singleRunMax)
   payload.append('break_small', String(form.breakSmall))
   payload.append('break_large', String(form.breakLarge))
+  
   const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
   try {
     const res = await fetch(`${API_BASE_URL}/simulate`, {
