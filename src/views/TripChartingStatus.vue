@@ -33,6 +33,7 @@
             >🔄</span>
             <span v-else-if="step.status === 'pending'" class="text-gray-400 font-bold">⏳</span>
             <span v-else-if="step.status === 'error'" class="text-red-500">❌</span>
+            <span v-else-if="step.status === 'cancelled'" class="text-red-500">❌</span>
             <span v-else class="text-gray-500 font-bold">•</span>
           </div>
 
@@ -43,6 +44,7 @@
             (step.status === 'running' || step.status === 'WIP') && 'text-yellow-700 font-bold text-base ',
             step.status === 'pending' && 'text-gray-600 italic text-sm',
             step.status === 'error' && 'text-red-800 font-extrabold text-lg',
+            step.status === 'cancelled' && 'text-red-800 font-extrabold text-lg',
             idx === steps.length - 1 && 'animate-blink'
           ]"
         >
@@ -70,7 +72,7 @@
           <span class="font-semibold">{{ executionId }}</span>
         </p>
 
-        <button v-if="!steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed')"
+        <button v-if="!steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled"
           @click="showConfirmModal = true"
           :disabled="isCancelling || isExecutionCompleted"
           class="inline-flex items-center gap-2
@@ -81,7 +83,7 @@
         >
           ⛔ Abort Execution
         </button>
-        <button v-if="steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed')"
+        <button v-if="steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled"
           @click="pollFile"
           class="inline-flex items-center gap-2
                  px-6 py-2.5 rounded-lg
@@ -90,6 +92,15 @@
                  transition disabled:opacity-50"
         >
           DOWNLOAD SOLUTION
+        </button>
+        <button v-if="isCancelled"
+        class="inline-flex items-center gap-2
+                 px-6 py-2.5 rounded-lg
+                 bg-red-600 hover:bg-red-700
+                 text-white font-semibold
+                 transition disabled:opacity-50">
+
+        CANCELLED BY USER
         </button>
 
         <p v-if="isExecutionCompleted" class="text-xs text-gray-800 mt-2">
@@ -162,14 +173,16 @@ const executionId = ref(route.params.executionId)
 const steps = ref([])
 const fileDownloaded = ref(false)
 const fileError = ref('')
-
+const errorMsg = ref('')
+const successMsg = ref('')
 const isAborting = ref(false)
 const abortSuccess = ref('')
 const abortError = ref('')
 const showAbortConfirm = ref(false)
 const showConfirmModal = ref(false)
-
+const isCancelling = ref(false)
 const POLLING_INTERVAL = 10000 // 10 seconds
+const isCancelled = ref(false)
 
 let statusPolling = null
 let filePolling = null
@@ -197,7 +210,7 @@ watchEffect(() => {
 
 /* ---------------- Status Polling ---------------- */
 const fetchStatus = async () => {
-  if (isAborting.value) return
+  if (isCancelled.value) return
 
   try {
     const res = await fetch(`${API_BASE_URL}/status/${executionId.value}`, {
@@ -210,7 +223,7 @@ const fetchStatus = async () => {
 
     const data = await res.json()
     steps.value = data.steps
-
+    isCancelled.value = data.steps.some(s => s.status === 'cancelled')
     const hasError = data.steps.some(s => s.status === 'error')
     if (hasError) {
       stopPolling()
@@ -334,7 +347,7 @@ const confirmAbort = async () => {
   showConfirmModal.value = false
   // showAbortConfirm.value = false
   await abortExecution()
-  window.location.reload();
+  fetchStatus()
 
 
 }
@@ -359,10 +372,11 @@ const isExecutionCompleted = computed(() =>
 const getStatusMessage = (step) => {
   switch (step.status) {
     case 'completed': return `${step.name} — Completed successfully`
-    case 'running':
-    case 'WIP': return `${step.name} — In progress...`
-    case 'pending': return `${step.name} — Queued`
-    case 'error': return `${step.name} — Failed to complete`
+    case 'running': return `${step.name} — ${step.message}`
+    case 'WIP': return `${step.name} — ${step.message}`
+    case 'pending': return `${step.name} — ${step.message}`
+    case 'error': return `${step.name} — ${step.message}`
+    case 'cancelled': return `${step.name} — ${step.message}`
     default: return `${step.name} — Unknown status`
   }
 }

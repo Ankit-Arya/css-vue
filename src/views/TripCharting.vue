@@ -473,7 +473,7 @@ const submitSimulation = async () => {
   payload.append('single_run_max', form.singleRunMax)
   payload.append('break_small', String(form.breakSmall))
   payload.append('break_large', String(form.breakLarge))
-  
+
   const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
   try {
     const res = await fetch(`${API_BASE_URL}/simulate`, {
@@ -485,7 +485,13 @@ const submitSimulation = async () => {
     })
 
     const data = await res.json()
-    if (!data.execution_id) throw new Error('No execution ID returned')
+    if (!data.execution_id) {
+    const message = data.message
+
+    console.log(message)
+    alert(message)
+    return
+    }
 
     router.push({
       name: 'TripChartingStatus',

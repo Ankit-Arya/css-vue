@@ -150,9 +150,9 @@ const fetchNotices = async () => {
   }
 }
 
-onMounted(() => {
-  fetchNotices()
-})
+// onMounted(() => {
+//   fetchNotices()
+// })
 
 
 function copyText(text) {

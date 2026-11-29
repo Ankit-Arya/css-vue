@@ -20,7 +20,7 @@ export const useAuthStore = defineStore('auth', {
 
           const isExpired = decoded.exp * 1000 < Date.now()
           if (isExpired) {
-            console.warn('⚠️ Token is expired.')
+            // console.warn('⚠️ Token is expired.')
             this.logout()
             return
           }
@@ -30,14 +30,14 @@ export const useAuthStore = defineStore('auth', {
             email: decoded.sub  // sub contains email as per your FastAPI token
           }
           this.isLoggedIn = true
-          console.log('✅ Token valid. User:', this.user)
+          // console.log('✅ Token valid. User:', this.user)
 
         } catch (e) {
-          console.error('❌ Invalid token during init:', e)
+          // console.error('❌ Invalid token during init:', e)
           this.logout()
         }
       } else {
-        console.log('ℹ️ No token found in localStorage.')
+        // console.log('ℹ️ No token found in localStorage.')
         this.logout()
       }
     },
@@ -50,7 +50,7 @@ export const useAuthStore = defineStore('auth', {
 
         const isExpired = decoded.exp * 1000 < Date.now()
         if (isExpired) {
-          console.warn('⚠️ Token is expired on login.')
+          // console.warn('⚠️ Token is expired on login.')
           this.logout()
           return
         }
@@ -61,16 +61,16 @@ export const useAuthStore = defineStore('auth', {
         }
         this.isLoggedIn = true
         localStorage.setItem('access_token', token)
-        console.log('✅ Login successful. User:', this.user)
+        // console.log('✅ Login successful. User:', this.user)
 
       } catch (e) {
-        console.error('❌ Invalid token on login:', e)
+        // console.error('❌ Invalid token on login:', e)
         this.logout()
       }
     },
 
     logout() {
-      console.log('👋 logout() called.')
+      // console.log('👋 logout() called.')
       this.token = null
       this.user = null
       this.isLoggedIn = false
