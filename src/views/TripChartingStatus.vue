@@ -72,7 +72,7 @@
           <span class="font-semibold">{{ executionId }}</span>
         </p>
 
-        <button v-if="!steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled"
+        <button v-if="!steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled && !hasError"
           @click="showConfirmModal = true"
           :disabled="isCancelling || isExecutionCompleted"
           class="inline-flex items-center gap-2
@@ -83,7 +83,7 @@
         >
           ⛔ Abort Execution
         </button>
-        <button v-if="steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled"
+        <button v-if="steps.some(step => step.name === 'STAGE 4 Complete' && step.status === 'completed') && !isCancelled && !hasError"
           @click="pollFile"
           class="inline-flex items-center gap-2
                  px-6 py-2.5 rounded-lg
@@ -101,6 +101,16 @@
                  transition disabled:opacity-50">
 
         CANCELLED BY USER
+        </button>
+        <button v-if="hasError"
+        @click="downloadErrorFile"
+        class="inline-flex items-center gap-2
+                 px-6 py-2.5 rounded-lg
+                 bg-red-600 hover:bg-red-700
+                 text-white font-semibold
+                 transition disabled:opacity-50">
+
+        Download Error File
         </button>
 
         <p v-if="isExecutionCompleted" class="text-xs text-gray-800 mt-2">
@@ -183,6 +193,7 @@ const showConfirmModal = ref(false)
 const isCancelling = ref(false)
 const POLLING_INTERVAL = 10000 // 10 seconds
 const isCancelled = ref(false)
+const hasError = ref(false)
 
 let statusPolling = null
 let filePolling = null
@@ -224,8 +235,8 @@ const fetchStatus = async () => {
     const data = await res.json()
     steps.value = data.steps
     isCancelled.value = data.steps.some(s => s.status === 'cancelled')
-    const hasError = data.steps.some(s => s.status === 'error')
-    if (hasError) {
+    hasError.value = data.steps.some(s => s.status === 'error')
+    if (hasError.value) {
       stopPolling()
       fileError.value = 'Execution failed. Files may not be generated.'
     }
@@ -351,6 +362,47 @@ const confirmAbort = async () => {
 
 
 }
+
+/* ---------------- Download Error file ---------------- */
+const downloadErrorFile = async () => {
+    try {
+        const response = await fetch(`${API_BASE_URL}/errorFile/${executionId.value}`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${accessToken}`
+            }
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.detail || "Unable to download error file");
+        }
+
+        const blob = await response.blob();
+
+        // Get filename from response headers, if available
+        const disposition = response.headers.get("Content-Disposition");
+        const match = disposition?.match(/filename="?([^"]+)"?/);
+        const fileName = match ? match[1] : `InitialServices_check_${executionId.value}.csv`;
+
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+
+        link.remove();
+        window.URL.revokeObjectURL(url);
+
+    } catch (error) {
+        console.error("Error downloading error file:", error);
+        alert(error.message);
+    }
+};
+
 
 /* ---------------- Helpers ---------------- */
 const stopPolling = () => {
