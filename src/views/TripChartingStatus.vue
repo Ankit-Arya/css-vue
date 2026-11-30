@@ -28,7 +28,7 @@
           <div class="text-xl w-6 flex-shrink-0 font-bold">
             <span v-if="step.status === 'completed'" class="text-green-500 font-bold">✅</span>
             <span
-              v-else-if="step.status === 'running' || step.status === 'WIP'"
+              v-else-if="step.status === 'RUNNING'"
               class="text-yellow-500 animate-spin font-bold"
             >🔄</span>
             <span v-else-if="step.status === 'pending'" class="text-gray-400 font-bold">⏳</span>
@@ -41,7 +41,7 @@
           :class="[
             'transition-all',
             step.status === 'completed' && 'text-green-700 font-bold text-lg',
-            (step.status === 'running' || step.status === 'WIP') && 'text-yellow-700 font-bold text-base ',
+            (step.status === 'RUNNING') && 'text-yellow-700 font-bold text-base ',
             step.status === 'pending' && 'text-gray-600 italic text-sm',
             step.status === 'error' && 'text-red-800 font-extrabold text-lg',
             step.status === 'cancelled' && 'text-red-800 font-extrabold text-lg',
@@ -372,8 +372,7 @@ const isExecutionCompleted = computed(() =>
 const getStatusMessage = (step) => {
   switch (step.status) {
     case 'completed': return `${step.name} — Completed successfully`
-    case 'running': return `${step.name} — ${step.message}`
-    case 'WIP': return `${step.name} — ${step.message}`
+    case 'RUNNING': return `${step.name} — ${step.message}`
     case 'pending': return `${step.name} — ${step.message}`
     case 'error': return `${step.name} — ${step.message}`
     case 'cancelled': return `${step.name} — ${step.message}`
