@@ -238,10 +238,10 @@ const fetchStatus = async () => {
 const checkFileAvailability = async () => {
   const baseUrl = `${API_BASE_URL}/download/`
   const possibleFiles = [
-    `trip_chart_${executionId.value}.xlsx`,
-    `trip_chart_summary_${executionId.value}.xlsx`,
-    `duty_trip_break_summary_${executionId.value}.xlsx`,
-    `log_${executionId.value}.txt`
+    `ROSTER_TRIPS_${executionId.value}.xlsx`,
+    `ROSTER_SUMMARY_${executionId.value}.xlsx`,
+    `TRAIN_LOOP_${executionId.value}.xlsx`,
+    `TRIP_CHART_FILES_${executionId.value}.zip`
   ]
 
   const availableFiles = []
@@ -252,7 +252,7 @@ const checkFileAvailability = async () => {
         method: 'HEAD', 
         headers: {
         "Authorization": `Bearer ${accessToken}`
-        } 
+        }
       })
       if (res.ok) availableFiles.push(fileName)
     } catch (err) {
