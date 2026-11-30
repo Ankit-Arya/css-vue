@@ -68,7 +68,7 @@
 
 
     <!-- Main Content -->
-    <main class="flex-1 p-10">
+    <main class="flex-1 min-h-screen p-10 bg-slate-200">
       <div class="p-2">
         <div class="max-h-[500px] overflow-y-auto pr-2">
           <ul class="space-y-2">
@@ -129,7 +129,7 @@
                 class="px-3 py-1 text-xs font-semibold rounded-full"
                 :class="{
                   'bg-green-100 text-green-700': notice.current_status === 'completed',
-                  'bg-blue-100 text-blue-700': notice.current_status === 'WIP',
+                  'bg-blue-100 text-blue-700': notice.current_status === 'RUNNING',
                   'bg-red-100 text-red-700': notice.current_status === 'cancelled',
                   'bg-yellow-100 text-yellow-700': notice.current_status === 'pending'
                 }"
