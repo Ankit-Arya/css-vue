@@ -94,14 +94,18 @@
                   Current Status
                 </span>
 
-                <button disabled class="px-3 py-1 text-xs font-semibold rounded-full w-full text-center" :class="{
-                  'bg-green-100 text-green-700': notice.current_status === 'completed',
-                  'bg-blue-100 text-blue-700': notice.current_status === 'RUNNING',
-                  'bg-red-100 text-red-700': notice.current_status === 'cancelled',
-                  'bg-yellow-100 text-yellow-700': notice.current_status === 'pending',
-                  'bg-red-500 text-white': notice.current_status === 'error'
-                }">
-                  {{ notice.current_status || 'Unknown' }}
+                <button
+                  disabled
+                  class="px-3 py-1 text-xs font-semibold rounded-full w-full text-center"
+                  :class="{
+                    'bg-green-400 text-white': notice.current_status?.toLowerCase() === 'completed',
+                    'bg-blue-400 text-white': notice.current_status?.toLowerCase() === 'running',
+                    'bg-red-400 text-white': notice.current_status?.toLowerCase() === 'cancelled',
+                    'bg-yellow-400 text-white': notice.current_status?.toLowerCase() === 'pending',
+                    'bg-red-500 text-white': notice.current_status?.toLowerCase() === 'error'
+                  }"
+                >
+                  {{ notice.current_status?.toUpperCase() || 'UNKNOWN' }}
                 </button>
               </div>
 

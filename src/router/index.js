@@ -17,6 +17,7 @@ import Disclaimer from '@/views/Disclaimer.vue'
 import PrivacyPolicy from '@/views/PrivacyPolicy.vue'
 import ExecutionControlPage from '../views/ExecutionControlPage.vue'
 import LiveNoticeBoardPage from '../views/LiveNoticeBoardPage.vue'
+import signup from '@/views/signup.vue'
 
 const routes = [
 
@@ -33,6 +34,8 @@ const routes = [
   { path: '/trip-charting-pink', name: 'TripChartingPink', component: TripChartingPink, meta: { requiresAuth: true }},
   { path: '/execution-control', name: 'ExecutionControlPage', component: ExecutionControlPage, meta: { requiresAuth: true }},
   { path: '/live-notice-board', name: 'LiveNoticeBoardPage', component: LiveNoticeBoardPage, meta: { requiresAuth: true }},
+  // { path: '/signup', name: 'signup', component: signup, meta: { requiresAuth: true, allowedEmails: ['css_admin@dmrc.org'] }},
+  { path: '/signup', name: 'signup', component: signup, meta: { requiresAuth: true }},
   // { path: '/trip-charting-status', name: 'TripChartingStatus', component: TripChartingStatus, meta: { requiresAuth: true }},
   { 
     path: '/trip-charting-status/:executionId', 
@@ -74,7 +77,8 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
     const authStore = useAuthStore()
     authStore.initFromStorage()
-
+    const userEmail = authStore.user
+    
     // Check whether route requires authentication
     if (to.meta.requiresAuth && !authStore.isLoggedIn) {
         return next("/");
@@ -83,6 +87,15 @@ router.beforeEach((to, from, next) => {
     // Prevent authenticated users from opening login page
     if (to.path === "/login" && authStore.isLoggedIn) {
         return next("/metro-home");
+    }
+
+     // Specific email authorization
+    if (
+      to.meta.allowedEmails &&
+      !to.meta.allowedEmails.includes(userEmail.email) &&
+      authStore.isLoggedIn
+    ) {
+      return next('/metro-home')
     }
 
     next();
