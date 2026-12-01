@@ -34,8 +34,7 @@ const routes = [
   { path: '/trip-charting-pink', name: 'TripChartingPink', component: TripChartingPink, meta: { requiresAuth: true }},
   { path: '/execution-control', name: 'ExecutionControlPage', component: ExecutionControlPage, meta: { requiresAuth: true }},
   { path: '/live-notice-board', name: 'LiveNoticeBoardPage', component: LiveNoticeBoardPage, meta: { requiresAuth: true }},
-  // { path: '/signup', name: 'signup', component: signup, meta: { requiresAuth: true, allowedEmails: ['css_admin@dmrc.org'] }},
-  { path: '/signup', name: 'signup', component: signup, meta: { requiresAuth: true }},
+  { path: '/signup', name: 'signup', component: signup, meta: { requiresAuth: true, allowedEmails: ['css_admin@dmrc.org'] }},
   // { path: '/trip-charting-status', name: 'TripChartingStatus', component: TripChartingStatus, meta: { requiresAuth: true }},
   { 
     path: '/trip-charting-status/:executionId', 

@@ -30,7 +30,7 @@
               <button @click="openLogin" class="px-4 py-2 rounded-md bg-gray-100 border hover:bg-gray-200">
                 Login
               </button>
-              <button v-bind:disabled="false" @click="openSignup"
+              <button v-bind:disabled="true" @click="openSignup"
                 class="px-4 py-2 rounded-md border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white">
                 Sign Up
               </button>
@@ -195,9 +195,9 @@ const openLogin = () => {
   generateLoginCaptcha()
 }
 const openSignup = () => {
-  showSignup.value = true
-  showLogin.value = false
-  generateSignupCaptcha()
+  // showSignup.value = true
+  // showLogin.value = false
+  // generateSignupCaptcha()
 }
 
 /* ---------- LOGIN ---------- */

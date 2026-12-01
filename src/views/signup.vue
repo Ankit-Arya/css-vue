@@ -294,9 +294,6 @@ const submitSignup = async () => {
 
     successMessage.value = 'Account created successfully!'
 
-    setTimeout(() => {
-      router.push('/metro-home')
-    }, 1200)
 
   } catch (error) {
     errorMessage.value = error.message || 'Something went wrong.'
