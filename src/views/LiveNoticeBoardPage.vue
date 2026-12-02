@@ -54,129 +54,193 @@
     <!-- Main Content -->
     <main class="flex-1 min-h-screen p-10 bg-slate-200">
       <div class="p-2">
+
+
         <div class="max-h-[500px] overflow-y-auto pr-2">
-          <ul class="space-y-2">
-            <li v-for="notice in liveNotices" :key="notice.id" class="grid grid-cols-[1fr_auto] grid-rows-1 items-center
-                    border border-blue-600 bg-blue-50 rounded-md
-                    px-3 py-2 hover:bg-blue-100 transition">
-              <!-- LEFT: SINGLE LINE CONTENT -->
-              <div class="text-sm text-slate-800 truncate">
-                <strong>ID:</strong> {{ notice.executionId }}
-                <button @click="copyText(notice.executionId)" class="ml-1 text-blue-600 hover:text-blue-800"
-                  :title="copiedId === notice.executionId ? 'Copied!' : 'Copy execution ID'">
-                  <svg v-if="copiedId === notice.executionId" xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+          <ul class="space-y-3">
 
-                  <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor" stroke-width="2">
-                    <rect x="9" y="9" width="13" height="13" rx="2" />
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
+            <li v-for="notice in liveNotices" :key="notice.id" class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_220px]
+             sm:grid-rows-[auto_1fr]
+             gap-x-5 gap-y-3
+             border border-slate-200 bg-white rounded-xl
+             px-4 py-3 shadow-sm
+             hover:shadow-md hover:border-blue-300
+             transition-all duration-200">
+
+              <!-- ROW 1: ID, BY, TIME - FULL WIDTH -->
+              <div class="sm:col-span-2 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1
+                  text-sm text-slate-700">
+
+                <!-- Execution ID -->
+                <div class="flex items-center gap-1 min-w-0">
+                  <strong class="text-slate-500">ID:</strong>
+
+                  <span class="truncate font-medium">
+                    {{ notice.executionId }}
+                  </span>
+
+                  <button @click="copyText(notice.executionId)" class="ml-1 shrink-0 text-blue-600 hover:text-blue-800"
+                    :title="copiedId === notice.executionId ? 'Copied!' : 'Copy execution ID'">
+
+                    <svg v-if="copiedId === notice.executionId" xmlns="http://www.w3.org/2000/svg"
+                      class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                      stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+
+                <span class="hidden sm:inline text-slate-300">|</span>
+
+                <!-- Initiated By -->
+                <div>
+                  <strong class="text-slate-500">By:</strong>
+                  {{ notice.initiatedBy }}
+                </div>
+
+                <span class="hidden sm:inline text-slate-300">|</span>
+
+                <!-- Timestamp -->
+                <div>
+                  <strong class="text-slate-500">At:</strong>
+                  {{ formatTime(notice.timestamp) }}
+                </div>
+
+                <!-- Current Status -->
+                <button disabled class="px-3 py-1 text-xs font-semibold rounded-lg text-center" :class="{
+                  'bg-green-400 text-white': notice.current_status?.toLowerCase() === 'completed',
+                  'bg-blue-400 text-white': notice.current_status?.toLowerCase() === 'running',
+                  'bg-red-400 text-white': notice.current_status?.toLowerCase() === 'cancelled',
+                  'bg-yellow-400 text-white': notice.current_status?.toLowerCase() === 'pending',
+                  'bg-red-400 text-white': notice.current_status?.toLowerCase() === 'error'
+                }">
+
+                  Current Status: {{ notice.current_status?.toUpperCase() || 'UNKNOWN' }}
                 </button>
-                <span class="mx-2">|</span>
 
-                <strong>By:</strong> {{ notice.initiatedBy }}
-                <span class="mx-2">|</span>
-
-                <strong>At:</strong> {{ formatTime(notice.timestamp) }}
               </div>
 
-              <!-- RIGHT: ALIGNED -->
 
-              <!-- Status Button -->
-
-              <div class="flex flex-col gap-1">
-                <span class="text-xs font-semibold text-gray-500 text-center">
-                  Current Status
-                </span>
-
-                <button
-                  disabled
-                  class="px-3 py-1 text-xs font-semibold rounded-full w-full text-center"
-                  :class="{
-                    'bg-green-400 text-white': notice.current_status?.toLowerCase() === 'completed',
-                    'bg-blue-400 text-white': notice.current_status?.toLowerCase() === 'running',
-                    'bg-red-400 text-white': notice.current_status?.toLowerCase() === 'cancelled',
-                    'bg-yellow-400 text-white': notice.current_status?.toLowerCase() === 'pending',
-                    'bg-red-500 text-white': notice.current_status?.toLowerCase() === 'error'
-                  }"
-                >
-                  {{ notice.current_status?.toUpperCase() || 'UNKNOWN' }}
-                </button>
-              </div>
-
-              <!-- Download Button -->
-
-              <button @click="downloadFile(notice.file_id)" class="ml-4 whitespace-nowrap
-                      inline-flex items-center
-                      px-2 py-1 text-xs font-medium rounded
-                      bg-emerald-500 text-white
-                      hover:bg-emerald-600 transition">
-                Download Time Table Template
-              </button>
-
-
-              <!-- SECOND ROW: Additional information -->
-              <div class="col-start-1 row-start-2 mt-2 grid grid-cols-3 gap-x-4 gap-y-2 text-xs text-slate-700">
+              <!-- ROW 2, COLUMN 1: DETAILS -->
+              <div class="sm:col-start-1 sm:row-start-2
+                  border-t border-slate-100 pt-3
+                  grid grid-cols-2 lg:grid-cols-3
+                  gap-x-4 gap-y-3 text-xs text-slate-700">
 
                 <div>
-                  <strong class="text-slate-500">Timetable Type:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Timetable Type:
+                  </strong>
                   {{ notice.timetable_type }}
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">Duty Hours:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Duty Hours:
+                  </strong>
                   {{ notice.duty_hours }} mins
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">Driving Hours:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Driving Hours:
+                  </strong>
                   {{ notice.driving_hours }} mins
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">Single Drive Hours:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Single Drive Hours:
+                  </strong>
                   {{ notice.continuous_drive }} mins
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">Long Break:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Long Break:
+                  </strong>
                   {{ notice.long_break }} mins
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">Short Break:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    Short Break:
+                  </strong>
                   {{ notice.short_break }} mins
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">RI StepBack Start:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    RI StepBack Start:
+                  </strong>
                   {{ notice.sbc_1_start || 'None' }} hours
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">RI StepBack End:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    RI StepBack End:
+                  </strong>
                   {{ notice.sbc_1_end || 'None' }} hours
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">DSG StepBack Start:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    DSG StepBack Start:
+                  </strong>
                   {{ notice.sbc_2_start || 'None' }} hours
                 </div>
 
                 <div>
-                  <strong class="text-slate-500">DSG StepBack End:</strong>
+                  <strong class="block text-slate-500 font-medium mb-0.5">
+                    DSG StepBack End:
+                  </strong>
                   {{ notice.sbc_2_end || 'None' }} hours
                 </div>
 
               </div>
+
+
+              <!-- ROW 2, COLUMN 2: BUTTONS -->
+              <div class="sm:col-start-2 sm:row-start-2
+                flex flex-col justify-center items-stretch
+                gap-6 border-t border-slate-100 pt-3
+                sm:border-l sm:border-slate-100 sm:pl-4">
+
+                
+
+                <!-- Check Status Button -->
+                <button @click="goToStatusPage(notice.executionId)" class="w-full whitespace-nowrap px-3 py-2 text-xs font-semibold rounded-lg
+                 bg-yellow-600 text-white
+                 hover:bg-yellow-700 active:bg-yellow-800
+                 transition-colors">
+
+                  Check Execution Log
+                </button>
+
+                <!-- Download Button -->
+                <button @click="downloadFile(notice.file_id)" class="w-full whitespace-nowrap px-3 py-2 text-xs font-semibold rounded-lg
+                 bg-emerald-600 text-white
+                 hover:bg-emerald-700 active:bg-emerald-800
+                 transition-colors">
+
+                  Download Time Table Template
+                </button>
+                
+              </div>
+
             </li>
+
           </ul>
         </div>
+
+
       </div>
     </main>
 
@@ -186,6 +250,9 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+  
+const router = useRouter()
 const accessToken = sessionStorage.getItem('access_token') || ''
 const liveNotices = ref([])
 const copiedId = ref(null)
@@ -207,8 +274,32 @@ const fetchNotices = async () => {
 
 const copyText = async (text) => {
   try {
-    await navigator.clipboard.writeText(text)
-    // console.log("Copied:", text)
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text)
+    } else {
+      // Fallback for insecure contexts
+      const textArea = document.createElement('textarea')
+
+      textArea.value = text
+      textArea.style.position = 'fixed'
+      textArea.style.left = '-9999px'
+      textArea.style.top = '0'
+
+      document.body.appendChild(textArea)
+
+      textArea.focus()
+      textArea.select()
+
+      const successful = document.execCommand('copy')
+
+      document.body.removeChild(textArea)
+
+      if (!successful) {
+        throw new Error('Clipboard copy failed')
+      }
+    }
+
+    // Show copied indicator
     copiedId.value = text
 
     setTimeout(() => {
@@ -216,8 +307,10 @@ const copyText = async (text) => {
         copiedId.value = null
       }
     }, 2000)
+
   } catch (err) {
-    console.error("Clipboard error:", err)
+    console.error('Clipboard error:', err)
+    alert('Unable to copy. Please copy the execution ID manually.')
   }
 }
 
@@ -255,6 +348,15 @@ const downloadFile = async (fileId) => {
     console.error(err)
   }
 }
+
+const goToStatusPage = (execution_id) => {
+    const id = execution_id.trim()
+    if (!id) {
+      console.log("No execution id is given")
+      return 
+    }
+    router.push({ name: 'TripChartingStatus', params: { executionId: id } })
+  }
 
 onMounted(fetchNotices)
 </script>

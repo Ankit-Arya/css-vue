@@ -26,6 +26,30 @@
 
           <!-- Right: Actions -->
           <div class="flex items-center justify-end gap-3 font-medium">
+            <button type="button" @click="toggleTheme"
+              class="px-3 py-2 rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 transition-colors"
+              :aria-label="isNightTheme ? 'Switch to day theme' : 'Switch to night theme'"
+              :title="isNightTheme ? 'Switch to day theme' : 'Switch to night theme'">
+              <span aria-hidden="true">
+                <!-- Sun icon when night theme is active -->
+                <svg v-if="isNightTheme" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                  class="text-amber-500 transition-transform duration-300">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42
+             M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2
+             M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42" />
+                </svg>
+
+                <!-- Moon icon when day theme is active -->
+                <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                  class="text-indigo-500 transition-transform duration-300">
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1
+             9 9 0 1 0 20.9 13Z" />
+                </svg>
+              </span>
+            </button>
             <template v-if="!isLoggedIn">
               <button @click="openLogin" class="px-4 py-2 rounded-md bg-gray-100 border hover:bg-gray-200">
                 Login
@@ -107,11 +131,9 @@
           <input v-model="signupPassword" type="password" placeholder="Password" class="w-full p-2 border rounded"
             required />
 
-          <input v-model="line_no" type="text" placeholder="line no." class="w-full p-2 border rounded"
-            required />
-          
-          <input v-model="userType" type="text" placeholder="userType" class="w-full p-2 border rounded"
-            required />
+          <input v-model="line_no" type="text" placeholder="line no." class="w-full p-2 border rounded" required />
+
+          <input v-model="userType" type="text" placeholder="userType" class="w-full p-2 border rounded" required />
           <!-- LOCAL CAPTCHA -->
           <div class="border rounded p-3 bg-gray-50">
             <div class="flex justify-between items-center mb-2">
@@ -145,6 +167,17 @@ const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8
 
 const router = useRouter()
 const auth = useAuthStore()
+const THEME_STORAGE_KEY = 'css-theme'
+const isNightTheme = ref(false)
+
+const applyTheme = (night) => {
+  isNightTheme.value = night
+  document.documentElement.dataset.theme = night ? 'night' : 'day'
+  document.documentElement.style.colorScheme = night ? 'dark' : 'light'
+  localStorage.setItem(THEME_STORAGE_KEY, night ? 'night' : 'day')
+}
+
+const toggleTheme = () => applyTheme(!isNightTheme.value)
 
 /* ---------- STATE ---------- */
 const showLogin = ref(false)
@@ -262,7 +295,10 @@ const logout = () => {
   router.push('/')
 }
 
-onMounted(() => auth.initFromStorage())
+onMounted(() => {
+  auth.initFromStorage()
+  applyTheme(localStorage.getItem(THEME_STORAGE_KEY) === 'night')
+})
 
 const isLoggedIn = computed(() => auth.isLoggedIn)
 const userEmail = computed(() => auth.user?.email || '')
