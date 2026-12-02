@@ -174,7 +174,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, computed, watch, nextTick , watchEffect} from 'vue'
 import { useRoute } from 'vue-router'
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 /* ---------------- Route ---------------- */
 const route = useRoute()
 const executionId = ref(route.params.executionId)

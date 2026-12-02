@@ -216,7 +216,7 @@ const showPassword = ref(false)
 const isSubmitting = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 
 // Change these options according to your SCS configuration
 const userTypes = [

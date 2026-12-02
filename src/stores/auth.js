@@ -11,7 +11,7 @@ export const useAuthStore = defineStore('auth', {
 
   actions: {
     initFromStorage() {
-      const token = localStorage.getItem('access_token')
+      const token = sessionStorage.getItem('access_token')
       // console.log('🔁 initFromStorage called, token:', token)
 
       if (token) {
@@ -37,7 +37,7 @@ export const useAuthStore = defineStore('auth', {
           this.logout()
         }
       } else {
-        // console.log('ℹ️ No token found in localStorage.')
+        // console.log('ℹ️ No token found in sessionStorage.')
         this.logout()
       }
     },
@@ -60,7 +60,7 @@ export const useAuthStore = defineStore('auth', {
           email: decoded.sub  // sub contains email as per your FastAPI token
         }
         this.isLoggedIn = true
-        localStorage.setItem('access_token', token)
+        sessionStorage.setItem('access_token', token)
         // console.log('✅ Login successful. User:', this.user)
 
       } catch (e) {
@@ -74,7 +74,7 @@ export const useAuthStore = defineStore('auth', {
       this.token = null
       this.user = null
       this.isLoggedIn = false
-      localStorage.removeItem('access_token')
+      sessionStorage.removeItem('access_token')
     }
   }
 })

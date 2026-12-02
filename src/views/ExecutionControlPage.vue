@@ -151,7 +151,7 @@
   const successMsg = ref('')
   const isCancelling = ref(false)
   const showConfirmModal = ref(false)
-  const accessToken = localStorage.getItem('access_token') || ''
+  const accessToken = sessionStorage.getItem('access_token') || ''
   const goToStatus = () => {
     const id = executionIdInput.value.trim()
     if (!id) return (errorMsg.value = 'Please enter a valid Execution ID.')

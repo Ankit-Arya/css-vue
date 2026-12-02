@@ -350,7 +350,7 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 /* ----------------------------------
    Router & Store
 ---------------------------------- */

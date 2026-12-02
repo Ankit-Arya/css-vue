@@ -119,7 +119,7 @@ const executionId = ref('')
 const loading = ref(false)
 const error = ref('')
 const success = ref(false)
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 const downloadFile = async () => {
   if (!executionId.value) return
 

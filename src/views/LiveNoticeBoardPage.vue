@@ -186,7 +186,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 const liveNotices = ref([])
 const copiedId = ref(null)
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`

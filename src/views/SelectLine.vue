@@ -58,7 +58,7 @@ import { ref, onMounted } from 'vue'
 
 
 const router = useRouter()
-const accessToken = localStorage.getItem('access_token') || ''
+const accessToken = sessionStorage.getItem('access_token') || ''
 const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:8000`
 const dmrcl_lines = [
   {
