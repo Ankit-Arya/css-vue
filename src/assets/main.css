@@ -41,6 +41,15 @@ html[data-theme='night'] :is(.text-gray-500, .text-gray-400, .text-slate-500, .t
     color: #cbd5e1 !important;
 }
 
+html[data-theme='night'] :is(
+    [class~='text-blue-600'], [class~='text-blue-700'], [class~='text-blue-800'], [class~='text-blue-900'],
+    [class~='text-indigo-600'], [class~='text-indigo-700'], [class~='text-indigo-800'], [class~='text-indigo-900'],
+    [class~='text-sky-700'], [class~='text-sky-800'], [class~='text-sky-900'],
+    [class~='text-cyan-700'], [class~='text-cyan-800'], [class~='text-cyan-900']
+) {
+    color: #93c5fd !important;
+}
+
 html[data-theme='night'] :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-slate-100, .border-slate-200, .border-slate-300) {
     border-color: #475569 !important;
 }
